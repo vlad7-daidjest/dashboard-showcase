@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дашборд сделки — приложение для Битрикс24</title>
+<style>
+  :root {
+    --navy: #10203a;
+    --navy-2: #1b3357;
+    --accent: #2f6fd0;
+    --accent-2: #4d8de8;
+    --paper: #f7f9fc;
+    --ink: #1c2733;
+    --muted: #5a6b80;
+    --line: #d9e2ef;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #24457a 100%);
+    color: #fff;
+    text-align: center;
+    padding: 72px 24px 64px;
+  }
+  header .kicker {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 999px;
+    padding: 6px 18px;
+    margin-bottom: 22px;
+  }
+  header h1 { font-size: 44px; font-weight: 700; letter-spacing: -.5px; }
+  header p {
+    max-width: 640px;
+    margin: 18px auto 0;
+    font-size: 18px;
+    color: rgba(255,255,255,.85);
+  }
+  section { max-width: 1060px; margin: 0 auto; padding: 64px 24px; }
+  h2 {
+    font-size: 30px;
+    text-align: center;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .section-sub { text-align: center; color: var(--muted); margin-bottom: 40px; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px 24px;
+    box-shadow: 0 6px 18px rgba(16,32,58,.06);
+  }
+  .feature .icon { font-size: 34px; margin-bottom: 14px; }
+  .feature h3 { font-size: 19px; color: var(--navy); margin-bottom: 8px; }
+  .feature p { font-size: 15px; color: var(--muted); }
+  .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .screen {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(16,32,58,.08);
+  }
+  .screen .frame {
+    background: var(--navy);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+  }
+  .screen img {
+    max-width: 100%;
+    max-height: 340px;
+    border-radius: 6px;
+    display: block;
+  }
+  .screen .placeholder {
+    color: rgba(255,255,255,.75);
+    font-size: 14px;
+    border: 1px dashed rgba(255,255,255,.4);
+    border-radius: 6px;
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .screen figcaption {
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 600;
+    border-top: 1px solid var(--line);
+  }
+  .note {
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 28px;
+    background: #eef3fa;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 20px;
+  }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: step; }
+  .step {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 26px 24px;
+    position: relative;
+  }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .step h3 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+  .step p { font-size: 15px; color: var(--muted); }
+  .cta {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    border-radius: 16px;
+    text-align: center;
+    color: #fff;
+    padding: 56px 32px;
+  }
+  .cta h2 { color: #fff; margin-bottom: 10px; }
+  .cta p { color: rgba(255,255,255,.85); margin-bottom: 28px; }
+  .cta a {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 14px 40px;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: background .2s;
+  }
+  .cta a:hover { background: var(--accent-2); }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 36px 24px 48px;
+  }
+  @media (max-width: 800px) {
+    .features, .steps { grid-template-columns: 1fr; }
+    .screens { grid-template-columns: 1fr; }
+    header h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Приложение для Битрикс24</div>
+  <h1>Дашборд сделки</h1>
+  <p>Ключевые показатели сделки — прямо во вкладке карточки CRM. Без переключения между разделами и ручных выгрузок.</p>
+</header>
+
+<section>
+  <h2>Что внутри</h2>
+  <p class="section-sub">Приложение добавляет вкладку в карточку сделки и показывает данные портала в реальном времени.</p>
+  <div class="features">
+    <div class="feature">
+      <div class="icon">📊</div>
+      <h3>Суммы по стадиям</h3>
+      <p>Распределение сделок и сумм по стадиям воронки — видно, где зависли деньги.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">💰</div>
+      <h3>Средний чек</h3>
+      <p>Средняя сумма сделки на каждой стадии: сразу видно, как меняется размер чека по воронке.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">⏰</div>
+      <h3>Просроченные задачи</h3>
+      <p>Задачи с истёкшим сроком по сделкам — под контролем прямо из карточки.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Скриншоты</h2>
+  <p class="section-sub">Замените блоки ниже своими снимками: сохраните изображения как 1.jpg, 2.jpg, 3.jpg и 4.jpg рядом с этим файлом — они подхватятся автоматически.</p>
+  <div class="screens">
+    <figure class="screen">
+      <div class="frame"><img src="1.jpg" alt="Скриншот 1" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>1.jpg — здесь появится скриншот</div>'"></div>
+      <figcaption>Вкладка «Дашборд сделки» в карточке CRM</figcaption>
+    </figure>
+    <figure class="screen">
+      <div class="frame"><img src="2.jpg" alt="Скриншот 2" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>2.jpg — здесь появится скриншот</div>'"></div>
+      <figcaption>Показатели по стадиям воронки</figcaption>
+    </figure>
+    <figure class="screen">
+      <div class="frame"><img src="3.jpg" alt="Скриншот 3" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>3.jpg — здесь появится скриншот</div>'"></div>
+      <figcaption>Дополнительный скриншот — добавьте свою подпись</figcaption>
+    </figure>
+    <figure class="screen">
+      <div class="frame"><img src="4.jpg" alt="Скриншот 4" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>4.jpg — здесь появится скриншот</div>'"></div>
+      <figcaption>Дополнительный скриншот — добавьте свою подпись</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Как это работает</h2>
+  <p class="section-sub">Три простых шага — и данные под рукой.</p>
+  <div class="steps">
+    <div class="step">
+      <h3>Открываете сделку</h3>
+      <p>В карточке CRM появляется вкладка «Дашборд сделки».</p>
+    </div>
+    <div class="step">
+      <h3>Данные подтягиваются с портала</h3>
+      <p>Приложение обращается к API Битрикса и показывает актуальные суммы, стадии и задачи.</p>
+    </div>
+    <div class="step">
+      <h3>Работаете без переключений</h3>
+      <p>Всё необходимое — в одной вкладке: меньше кликов, быстрее решения.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cta">
+    <h2>Хотите такой же дашборд на своём портале?</h2>
+    <p>Настройка под вашу воронку и ваши показатели. Демонстрация — по запросу.</p>
+    <a href="mailto:hello@example.com">Написать нам</a>
+  </div>
+</section>
+
+<footer>Дашборд сделки · Приложение для Битрикс24 · 2026</footer>
+
+</body>
+</html>
