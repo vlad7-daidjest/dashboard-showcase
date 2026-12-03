@@ -5,216 +5,193 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Дашборд сделки — ключевые показатели сделки и аналитика продаж для Битрикс24</title>
 <style>
+  :root {
+    --navy-dark: #0b1f3a;
+    --navy: #12315e;
+    --accent: #2f80ed;
+    --accent-soft: #eaf2fd;
+    --text: #1c2733;
+    --muted: #5b6b7c;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --radius: 14px;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PT Sans", Arial, sans-serif;
-    color: #1c2733;
-    background: #f4f6fa;
+    font-family: 'Segoe UI', 'PT Sans', Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
     line-height: 1.6;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
   /* HEADER */
   header {
-    background: linear-gradient(135deg, #0a1e3d 0%, #14305e 55%, #1b4a8f 100%);
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #1b4a8a 100%);
     color: #fff;
-    padding: 72px 0 84px;
+    padding: 72px 0 64px;
   }
   .badge {
     display: inline-block;
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #9dc2ff;
-    border: 1px solid rgba(157,194,255,.45);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 14px;
     border-radius: 999px;
-    padding: 6px 16px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
-  header h1 {
-    font-size: 46px;
-    line-height: 1.15;
-    font-weight: 700;
-    margin-bottom: 18px;
-  }
-  header p.lead {
-    font-size: 19px;
-    color: #c9d9f2;
-    max-width: 640px;
-  }
+  header h1 { font-size: 42px; font-weight: 700; margin-bottom: 14px; }
+  header p { font-size: 19px; color: #cfe0f5; max-width: 640px; }
 
   /* SECTIONS */
-  section { padding: 72px 0; }
-  h2 {
-    font-size: 30px;
-    font-weight: 700;
-    color: #12274a;
-    margin-bottom: 10px;
-  }
-  .section-sub { color: #5a6b80; font-size: 17px; margin-bottom: 40px; }
+  section { padding: 64px 0; }
+  h2 { font-size: 30px; margin-bottom: 10px; color: var(--navy-dark); }
+  .section-sub { color: var(--muted); margin-bottom: 36px; max-width: 640px; }
 
-  /* FEATURE CARDS */
-  .features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-  }
+  /* FEATURES */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
   .feature {
-    background: #fff;
-    border: 1px solid #e3e9f2;
-    border-radius: 14px;
-    padding: 30px 28px;
-    box-shadow: 0 6px 18px rgba(18, 39, 74, .06);
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 4px 18px rgba(15,40,80,0.07);
   }
   .feature .icon {
-    width: 52px; height: 52px;
+    font-size: 30px;
+    width: 56px; height: 56px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 24px;
+    background: var(--accent-soft);
     border-radius: 12px;
-    background: #eaf1ff;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
-  .feature h3 {
-    font-size: 19px;
-    color: #12274a;
-    margin-bottom: 8px;
-  }
-  .feature p { color: #5a6b80; font-size: 15px; }
+  .feature h3 { font-size: 20px; margin-bottom: 8px; color: var(--navy-dark); }
+  .feature p { color: var(--muted); }
 
   /* SCREENSHOTS */
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-    gap: 32px;
+  .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 32px; }
+  .shot { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: 0 4px 18px rgba(15,40,80,0.07); }
+  .shot .frame {
+    background: var(--navy-dark);
+    border-radius: 10px;
+    padding: 8px;
+    cursor: zoom-in;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .shot-frame {
-    background: #12274a;
-    border-radius: 14px;
-    padding: 12px;
-    box-shadow: 0 10px 28px rgba(18, 39, 74, .16);
-  }
-  .shot {
-    border-radius: 8px;
-    overflow: hidden;
+  .shot .frame:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(15,40,80,0.22); }
+  .shot img {
+    display: block;
+    width: 100%;
+    border-radius: 6px;
     aspect-ratio: 16 / 10;
-    background: #0a1e3d;
+    object-fit: cover;
+    background: #10263f;
+  }
+  .shot .fallback {
+    aspect-ratio: 16 / 10;
     display: flex; align-items: center; justify-content: center;
+    color: #8fb0d8; font-size: 15px;
   }
-  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .shot .placeholder {
-    color: #6f8fc4;
-    font-size: 15px;
-    text-align: center;
-    padding: 20px;
+  .shot figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); text-align: center; }
+  .shot .hint { display: block; font-size: 12px; color: #9fb2c6; margin-top: 2px; }
+
+  /* LIGHTBOX */
+  #lightbox {
+    position: fixed; inset: 0;
+    background: rgba(7,18,33,0.92);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 1000;
+    padding: 32px;
   }
-  .shot figcaption { display: none; }
-  .shot-caption {
-    color: #5a6b80;
-    font-size: 15px;
-    margin-top: 12px;
-    text-align: center;
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 94vw; max-height: 88vh;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
   }
-  .hint {
-    margin-top: 36px;
-    font-size: 14px;
-    color: #7a8aa0;
-    text-align: center;
+  #lightbox .close {
+    position: absolute; top: 20px; right: 28px;
+    font-size: 36px; color: #fff;
+    cursor: pointer; line-height: 1;
+    user-select: none;
+  }
+  #lightbox .cap {
+    position: absolute; bottom: 20px; left: 0; right: 0;
+    text-align: center; color: #cfe0f5; font-size: 15px;
   }
 
   /* STEPS */
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-    counter-reset: step;
-  }
-  .step {
-    background: #fff;
-    border: 1px solid #e3e9f2;
-    border-radius: 14px;
-    padding: 30px 28px;
-    box-shadow: 0 6px 18px rgba(18, 39, 74, .06);
-    position: relative;
-  }
-  .step::before {
-    counter-increment: step;
-    content: counter(step);
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    background: #1b4a8f;
-    color: #fff;
-    font-weight: 700;
-    font-size: 17px;
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .step { background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: 0 4px 18px rgba(15,40,80,0.07); position: relative; }
+  .step .num {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent); color: #fff;
     display: flex; align-items: center; justify-content: center;
-    margin-bottom: 16px;
+    font-weight: 700; font-size: 18px;
+    margin-bottom: 14px;
   }
-  .step h3 { font-size: 18px; color: #12274a; margin-bottom: 8px; }
-  .step p { color: #5a6b80; font-size: 15px; }
+  .step h3 { font-size: 19px; margin-bottom: 8px; color: var(--navy-dark); }
+  .step p { color: var(--muted); }
 
   /* CTA */
   .cta {
-    background: linear-gradient(135deg, #0a1e3d 0%, #14305e 55%, #1b4a8f 100%);
-    border-radius: 18px;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #1b4a8a 100%);
     color: #fff;
-    padding: 56px 40px;
     text-align: center;
+    padding: 72px 0;
   }
-  .cta h2 { color: #fff; margin-bottom: 12px; }
-  .cta p { color: #c9d9f2; font-size: 17px; margin-bottom: 30px; }
+  .cta h2 { color: #fff; }
+  .cta p { color: #cfe0f5; margin-bottom: 28px; }
   .btn {
     display: inline-block;
-    background: #4c8dff;
+    background: var(--accent);
     color: #fff;
-    text-decoration: none;
+    font-size: 17px;
     font-weight: 600;
-    font-size: 16px;
     padding: 14px 36px;
     border-radius: 10px;
-    transition: background .2s;
+    text-decoration: none;
+    transition: background 0.2s ease;
   }
-  .btn:hover { background: #3a7bf0; }
+  .btn:hover { background: #1c63c4; }
 
-  footer {
-    border-top: 1px solid #e3e9f2;
-    padding: 28px 0 40px;
-    text-align: center;
-    color: #7a8aa0;
-    font-size: 14px;
-  }
+  footer { padding: 24px 0; text-align: center; color: var(--muted); font-size: 14px; }
 
   @media (max-width: 640px) {
-    header h1 { font-size: 32px; }
-    .shots { grid-template-columns: 1fr; }
+    header h1 { font-size: 30px; }
+    .screens { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap">
+  <div class="container">
     <span class="badge">Приложение для Битрикс24</span>
     <h1>Дашборд сделки</h1>
-    <p class="lead">Ключевые показатели сделки и аналитика продаж — прямо во вкладке карточки CRM. Без переключения между разделами и ручных выгрузок.</p>
+    <p>Ключевые показатели сделки и аналитика продаж — прямо во вкладке карточки CRM. Без переключения между разделами и ручных выгрузок.</p>
   </div>
 </header>
 
-<section>
-  <div class="wrap">
+<section id="features">
+  <div class="container">
     <h2>Что внутри</h2>
     <p class="section-sub">Приложение добавляет вкладку в карточку сделки и показывает данные портала в реальном времени.</p>
     <div class="features">
       <div class="feature">
-        <div class="icon">&#9203;</div>
+        <div class="icon">⏳</div>
         <h3>Возраст сделок по стадиям воронки</h3>
         <p>Застой по стадиям — видно, где зависли деньги.</p>
       </div>
       <div class="feature">
-        <div class="icon">&#128176;</div>
+        <div class="icon">💰</div>
         <h3>Средний чек</h3>
         <p>Средняя сумма сделки на данной стадии: видно размер чека и средний размер.</p>
       </div>
       <div class="feature">
-        <div class="icon">&#9200;</div>
+        <div class="icon">⏰</div>
         <h3>Просроченные задачи</h3>
         <p>Задачи с истёкшим сроком по сделкам — под контролем прямо из карточки.</p>
       </div>
@@ -222,58 +199,60 @@
   </div>
 </section>
 
-<section style="background:#fff;">
-  <div class="wrap">
+<section id="screens" style="background:#eef2f7;">
+  <div class="container">
     <h2>Скриншоты</h2>
-    <p class="section-sub">Сохраните изображения как 1.jpg, 2.jpg, 3.jpg и 4.jpg рядом с этим файлом — они подхватятся автоматически.</p>
-    <div class="shots">
-      <figure>
-        <div class="shot-frame"><div class="shot">
-          <img src="1.jpg" alt="Скриншот 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-          <div class="placeholder" style="display:none;">Скриншот 1<br>1.jpg не найден</div>
-        </div></div>
-        <figcaption class="shot-caption">Вкладка «Дашборд сделки» в карточке CRM</figcaption>
+    <p class="section-sub">Нажмите на снимок, чтобы открыть его в полный размер. Изображения подхватываются из файлов 1.jpg, 2.jpg, 3.jpg и 4.jpg рядом с этой страницей.</p>
+    <div class="screens">
+      <figure class="shot">
+        <div class="frame" data-caption="Вкладка «Дашборд сделки» в карточке CRM">
+          <img src="1.jpg" alt="Вкладка «Дашборд сделки» в карточке CRM" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="fallback" style="display:none;">1.jpg не найден</div>
+        </div>
+        <figcaption>Вкладка «Дашборд сделки» в карточке CRM<span class="hint">Нажмите на скриншот, чтобы увеличить</span></figcaption>
       </figure>
-      <figure>
-        <div class="shot-frame"><div class="shot">
-          <img src="2.jpg" alt="Скриншот 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-          <div class="placeholder" style="display:none;">Скриншот 2<br>2.jpg не найден</div>
-        </div></div>
-        <figcaption class="shot-caption">Возраст сделок по стадиям воронки</figcaption>
+      <figure class="shot">
+        <div class="frame" data-caption="Просроченные задачи и средняя сумма сделки">
+          <img src="2.jpg" alt="Просроченные задачи и средняя сумма сделки" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="fallback" style="display:none;">2.jpg не найден</div>
+        </div>
+        <figcaption>Просроченные задачи и средняя сумма сделки<span class="hint">Нажмите на скриншот, чтобы увеличить</span></figcaption>
       </figure>
-      <figure>
-        <div class="shot-frame"><div class="shot">
-          <img src="3.jpg" alt="Скриншот 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-          <div class="placeholder" style="display:none;">Скриншот 3<br>3.jpg не найден</div>
-        </div></div>
-        <figcaption class="shot-caption">Застой по стадиям — видно, где зависли деньги</figcaption>
+      <figure class="shot">
+        <div class="frame" data-caption="Возраст сделок по стадиям воронки">
+          <img src="3.jpg" alt="Возраст сделок по стадиям воронки" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="fallback" style="display:none;">3.jpg не найден</div>
+        </div>
+        <figcaption>Возраст сделок по стадиям воронки<span class="hint">Нажмите на скриншот, чтобы увеличить</span></figcaption>
       </figure>
-      <figure>
-        <div class="shot-frame"><div class="shot">
-          <img src="4.jpg" alt="Скриншот 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-          <div class="placeholder" style="display:none;">Скриншот 4<br>4.jpg не найден</div>
-        </div></div>
-        <figcaption class="shot-caption">Показатели по стадиям воронки</figcaption>
+      <figure class="shot">
+        <div class="frame" data-caption="Застой по стадиям — видно, где зависли деньги">
+          <img src="4.jpg" alt="Застой по стадиям — видно, где зависли деньги" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="fallback" style="display:none;">4.jpg не найден</div>
+        </div>
+        <figcaption>Застой по стадиям — видно, где зависли деньги<span class="hint">Нажмите на скриншот, чтобы увеличить</span></figcaption>
       </figure>
     </div>
-    <p class="hint">Скриншоты должны лежать в одной папке с этим файлом.</p>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
+<section id="how">
+  <div class="container">
     <h2>Как это работает</h2>
     <p class="section-sub">Три простых шага — и данные под рукой.</p>
     <div class="steps">
       <div class="step">
+        <div class="num">1</div>
         <h3>Открываете сделку</h3>
         <p>В карточке CRM появляется вкладка «Дашборд сделки».</p>
       </div>
       <div class="step">
+        <div class="num">2</div>
         <h3>Данные подтягиваются с портала</h3>
         <p>Приложение обращается к API Битрикса и показывает актуальный возраст сделок, стадии и задачи.</p>
       </div>
       <div class="step">
+        <div class="num">3</div>
         <h3>Работаете без переключений</h3>
         <p>Всё необходимое — в одной вкладке: меньше кликов, быстрее решения.</p>
       </div>
@@ -281,19 +260,64 @@
   </div>
 </section>
 
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="cta">
-      <h2>Хотите такой же дашборд на своём портале?</h2>
-      <p>Настройка под вашу воронку и ваши показатели. Демонстрация — по запросу.</p>
-      <a class="btn" href="mailto:zykin-vi@yandex.ru">Написать нам</a>
-    </div>
+<section class="cta" id="contact">
+  <div class="container">
+    <h2>Хотите такой же дашборд на своём портале?</h2>
+    <p>Настройка под вашу воронку и ваши показатели. Демонстрация — по запросу.</p>
+    <a class="btn" href="mailto:zykin-vi@yandex.ru">Написать нам</a>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Дашборд сделки · Приложение для Битрикс24 · 2026</div>
+  <div class="container">Дашборд сделки · Приложение для Битрикс24 · 2026</div>
 </footer>
+
+<div id="lightbox">
+  <span class="close" title="Закрыть">&times;</span>
+  <img src="" alt="Скриншот в полном размере">
+  <div class="cap"></div>
+</div>
+
+<script>
+  (function () {
+    var lightbox = document.getElementById('lightbox');
+    var lbImg = lightbox.querySelector('img');
+    var lbCap = lightbox.querySelector('.cap');
+    var lastTrigger = null;
+
+    function openLightbox(src, caption, trigger) {
+      lastTrigger = trigger || null;
+      lbImg.src = src;
+      lbCap.textContent = caption || '';
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lbImg.src = '';
+      document.body.style.overflow = '';
+      if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
+    }
+
+    document.querySelectorAll('.shot .frame').forEach(function (frame) {
+      var img = frame.querySelector('img');
+      if (!img) return;
+      img.addEventListener('load', function () { frame.style.cursor = 'zoom-in'; });
+      frame.addEventListener('click', function () {
+        if (img.style.display === 'none') return; // картинка не найдена — не открываем
+        openLightbox(img.src, frame.getAttribute('data-caption'), frame);
+      });
+    });
+
+    lightbox.querySelector('.close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+  })();
+</script>
 
 </body>
 </html>
